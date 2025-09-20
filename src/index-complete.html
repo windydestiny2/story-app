@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="favicon.png">
+
+    <title>App</title>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-to-content" tabindex="0" id="skip-to-content-link" style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; z-index:100;">
+      Skip to main content
+    </a>
+    <script>
+      // Show skip-to-content link only when focused and move focus to main content on click
+      const skipLink = document.getElementById('skip-to-content-link');
+      skipLink.addEventListener('focus', () => {
+        skipLink.style.position = 'absolute';
+        skipLink.style.left = '10px';
+        skipLink.style.top = '10px';
+        skipLink.style.width = 'auto';
+        skipLink.style.height = 'auto';
+        skipLink.style.overflow = 'visible';
+        skipLink.style.zIndex = '10000';
+        skipLink.style.backgroundColor = '#000';
+        skipLink.style.color = '#fff';
+        skipLink.style.padding = '8px 16px';
+        skipLink.style.borderRadius = '4px';
+        skipLink.style.textDecoration = 'none';
+        skipLink.style.fontWeight = 'bold';
+      });
+      skipLink.addEventListener('blur', () => {
+        skipLink.style.position = 'absolute';
+        skipLink.style.left = '-9999px';
+        skipLink.style.top = 'auto';
+        skipLink.style.width = '1px';
+        skipLink.style.height = '1px';
+        skipLink.style.overflow = 'hidden';
+        skipLink.style.zIndex = '100';
+        skipLink.style.backgroundColor = 'transparent';
+        skipLink.style.color = 'transparent';
+        skipLink.style.padding = '0';
+        skipLink.style.borderRadius = '0';
+        skipLink.style.textDecoration = 'none';
+        skipLink.style.fontWeight = 'normal';
+      });
+      skipLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        const mainContent = document.getElementById('main-content');
+        if (mainContent) {
+          mainContent.setAttribute('tabindex', '-1');
+          mainContent.focus();
+        }
+      });
+    </script>
+    <header>
+      <div class="main-header container">
+        <a class="brand-name" href="#/">Cerita Kuliner</a>
+
+        <nav id="navigation-drawer" class="navigation-drawer" role="navigation" aria-label="Main navigation">
+          <ul id="nav-list" class="nav-list">
+            <li><a href="#/" tabindex="0">Home</a></li>
+            <li><a href="#/login" tabindex="0" id="nav-login">Login</a></li>
+            <li><a href="#/register" tabindex="0" id="nav-register">Register</a></li>
+            <li><a href="#/logout" tabindex="0" id="nav-logout" style="display:none;">Logout</a></li>
+            <li><a href="#/story-list" tabindex="0">Story List</a></li>
+            <li><a href="#/add-story" tabindex="0">Add Story</a></li>
+            <li><a href="#/notification-settings" tabindex="0">Notification Settings</a></li>
+          </ul>
+        </nav>
+
+        <button id="drawer-button" class="drawer-button" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content" tabindex="-1" role="main" aria-label="Main content"></main>
+
+    <footer role="contentinfo" class="main-footer container">
+      <p>&copy; 2024 Cerita Kuliner. All rights reserved.</p>
+    </footer>
+
+    <script>
+      // Fix skip to content link to focus main content without page navigation
+      document.getElementById('skip-to-content-link').addEventListener('click', function(event) {
+        event.preventDefault();
+        const mainContent = document.getElementById('main-content');
+        if (mainContent) {
+          mainContent.setAttribute('tabindex', '-1');
+          mainContent.focus();
+        }
+      });
+
+      // Register Service Worker for Push Notifications
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', async () => {
+          try {
+            const registration = await navigator.serviceWorker.register('/sw.js');
+            console.log('Service Worker registered successfully:', registration);
+
+            // Check for existing subscription
+            const existingSubscription = await registration.pushManager.getSubscription();
+            if (existingSubscription) {
+              console.log('Existing push subscription found:', existingSubscription);
+            }
+          } catch (error) {
+            console.error('Service Worker registration failed:', error);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
